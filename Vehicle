@@ -1,0 +1,66 @@
+//Written by Claire Bishop
+public class Vehicle {           //parent class
+
+	//instance variables
+	private String manuName;
+	private int cylinders;
+	private String ownerName;
+	
+	//default constructor
+	public Vehicle(){
+		this.manuName = "no name yet";
+		this.cylinders = 1;
+		this.ownerName = "no name yet";
+	}
+	
+	//parameterized constructor
+	public Vehicle(String xManuName, int xCylinders, String xOwnerName){
+		this.setManuName(xManuName);
+		this.setCylinders(xCylinders);
+		this.setOwnerName(xOwnerName);
+	}
+	
+	//accessors
+	public String getManuName() {
+		return this.manuName;
+	}
+	
+	public int getCylinders() {
+		return this.cylinders;
+	}
+	
+	public String getOwnerName() {
+		return this.ownerName;
+	}
+	
+	//mutators - checking for valid values
+	public void setManuName(String xManuName) {
+		this.manuName = xManuName;
+	}
+	
+	public void setCylinders(int xCylinders) {
+		if(xCylinders > 0) {
+			this.cylinders = xCylinders;
+		}
+		else {
+			System.out.println("Invalid value entered for number of cylinders!");
+		}
+	}
+	
+	public void setOwnerName(String xOwnerName) {
+		this.ownerName = xOwnerName;
+	}
+	
+	//other methods
+	public boolean equals(Vehicle v) {  //will be referenced in Truck and Car as well
+		return  v.getManuName().equalsIgnoreCase(this.manuName) && v.getCylinders() == this.cylinders 
+				&& v.getOwnerName().equalsIgnoreCase(this.ownerName);
+	}
+	
+	public String toString() {
+		return "Manufacturer's Name: "+this.manuName+"\nNumber of Cylinders: "+this.cylinders+"\nOwner's Name: "+this.ownerName;
+	}
+	
+	
+	
+}
