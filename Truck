@@ -1,0 +1,61 @@
+//Written by Claire Bishop
+public class Truck extends Vehicle {
+
+	//instance variables
+	private double loadCapacity;
+	private double towingCapacity;
+	
+	//default constructor
+	public Truck() {
+		super();
+		this.loadCapacity = 1;
+		this.towingCapacity = 1;
+	}
+	
+	//parameterized constructor
+	public Truck(String xManuName, int xCylinders, String xOwnerName, double xLoadCapacity, double xTowingCapacity) {
+		super(xManuName, xCylinders, xOwnerName);
+		this.setLoadCapacity(xLoadCapacity);
+		this.setTowingCapacity(xTowingCapacity);
+	}
+	
+	//accessors
+	public double getLoadCapacity() {
+		return this.loadCapacity;
+	}
+	
+	public double getTowingCapacity() {
+		return this.towingCapacity;
+	}
+	
+	//mutators - checking for valid values
+	public void setLoadCapacity(double xLoadCapacity) {
+		if(xLoadCapacity >= 0) {
+			this.loadCapacity = xLoadCapacity;
+		}
+		else {
+			System.out.println("Invalid value entered for load capacity!");
+		}
+	}
+	
+	public void setTowingCapacity(double xTowingCapacity) {
+		if(xTowingCapacity >= 0) {
+			this.towingCapacity = xTowingCapacity;
+		}
+		else {
+			System.out.println("Invalid value entered for towing capacity!");
+		}
+	}
+	
+	//other methods
+	public boolean equals(Truck t) {
+		//calls the super/parent class' equals and checks this class
+		return super.equals(t) && t.getLoadCapacity() == this.loadCapacity && t.getTowingCapacity() == this.towingCapacity;
+	}
+	
+	public String toString() {
+		return super.toString() + "\nLoad Capacity: "+this.loadCapacity+ " tons\nTowing Capacity: "+this.towingCapacity+" tons.";
+	}
+	
+	
+}
