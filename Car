@@ -1,0 +1,63 @@
+//Written by Claire Bishop
+public class Car extends Vehicle{
+
+	//instance variables
+	private double mileage;
+	private int passengers;
+	
+	//default constructor
+	public Car(){
+		this.mileage = 0;
+		this.passengers = 0;
+	}
+	
+	//parameterized constructor
+	public Car(String xManuName, int xCylinders, String xOwnerName, double xMileage, int xPassengers){
+		super(xManuName, xCylinders, xOwnerName);
+		this.setMileage(xMileage);
+		this.setPassengers(xPassengers);
+	}
+	
+	//accessors
+	public double getMileage() {
+		return this.mileage;
+	}
+	
+	public int getPassengers() {
+		return this.passengers;
+	}
+	
+	//mutators - check for valid values
+	public void setMileage(double xMileage) {
+		if(xMileage >= 0) {
+			this.mileage = xMileage;
+		}
+		else {
+			System.out.println("Invalid value entered for gas mileage!");
+		}
+	}
+	
+	public void setPassengers(int xPassengers) {
+		if(xPassengers >= 0) {
+			this.passengers = xPassengers;
+		}
+		else {
+			System.out.println("Invalid value entered for number of passengers!");
+		}
+	}
+	
+	//other methods
+	public boolean equals(Car c) {
+		//calls the super class equals + checks for this class
+		return super.equals(c) && c.getMileage() == this.mileage && c.getPassengers() == this.passengers;
+	}
+	
+	public String toString() {
+		return super.toString() + "\nGas Mileage: "+this.mileage+" gallons\nPassengers: "+this.passengers;
+	}
+	
+	
+	
+	
+	
+}
